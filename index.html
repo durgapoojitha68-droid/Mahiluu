@@ -28,7 +28,7 @@
   #message {
     font-size: 22px;
     color: #4a1c40;
-    min-height: 60px;
+    min-height: 70px;
   }
 
   button {
@@ -71,52 +71,10 @@
 
 <script>
   const messages = [
-    "Mahi, I wish to be your half 🫶😊❤️",
     "Mahi, your smile is my whole day mood 💫",
+    "Mahi, I wish to be your half 🫶😊❤️",
     "Your stress — It'll be okay, I'm here 🤍",
     "Your success is my proudest brag 🌟",
     "Your soft and calm words are my chaos ❤️",
-    "I love you forever, Mahiluu 💖♾️"
-  ];
-
-  let index = 0;
-  let charIndex = 0;
-  let typing;
-
-  function typeMessage(text) {
-    const msgDiv = document.getElementById("message");
-    msgDiv.innerHTML = "";
-    charIndex = 0;
-
-    typing = setInterval(() => {
-      if (charIndex < text.length) {
-        msgDiv.innerHTML += text.charAt(charIndex);
-        charIndex++;
-      } else {
-        clearInterval(typing);
-      }
-    }, 50);
-  }
-
-  function nextMessage() {
-    if (index < messages.length) {
-      typeMessage(messages[index]);
-      index++;
-    }
-  }
-
-  // floating hearts
-  setInterval(() => {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "❤️";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = Math.random() * 20 + 15 + "px";
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 6000);
-  }, 400);
-</script>
-
-</body>
-</html>
+    "I never want to lose you and your love 🥺💞",
+    "I'll love you more and more forever, Mahiluu ♾️💖
