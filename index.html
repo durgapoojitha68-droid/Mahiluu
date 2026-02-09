@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mahi ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    max-width: 520px;
+  }
+
+  #message {
+    font-size: 22px;
+    color: #4a1c40;
+    min-height: 60px;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .heart {
+    position: absolute;
+    color: rgba(255, 0, 80, 0.6);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(100vh);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-10vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div id="message"></div>
+  <button onclick="nextMessage()">Click me 💖</button>
+</div>
+
+<script>
+  const messages = [
+    "Mahi, your smile is my whole day mood 💫",
+    "Your stress — It'll be okay, I'm here 🤍",
+    "Your success is my proudest brag 🌟",
+    "Your soft and calm words are my chaos ❤️"
+  ];
+
+  let index = 0;
+  let charIndex = 0;
+  let typing;
+
+  function typeMessage(text) {
+    const msgDiv = document.getElementById("message");
+    msgDiv.innerHTML = "";
+    charIndex = 0;
+
+    typing = setInterval(() => {
+      if (charIndex < text.length) {
+        msgDiv.innerHTML += text.charAt(charIndex);
+        charIndex++;
+      } else {
+        clearInterval(typing);
+      }
+    }, 50);
+  }
+
+  function nextMessage() {
+    if (index < messages.length) {
+      typeMessage(messages[index]);
+      index++;
+    }
+  }
+
+  // floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 400);
+</script>
+
+</body>
+</html>
